@@ -1,0 +1,65 @@
+version: "3.9"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: safeguard-backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+      - ./alembic:/app/alembic
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    networks:
+      - safeguard-network
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: safeguard-postgres
+    environment:
+      POSTGRES_DB: safeguard_db
+      POSTGRES_USER: safeguard
+      POSTGRES_PASSWORD: safeguard
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U safeguard -d safeguard_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - safeguard-network
+
+  redis:
+    image: redis:7-alpine
+    container_name: safeguard-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+    networks:
+      - safeguard-network
+
+volumes:
+  postgres_data:
+
+networks:
+  safeguard-network:
+    driver: bridge
