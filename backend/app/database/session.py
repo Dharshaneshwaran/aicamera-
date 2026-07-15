@@ -1,1 +1,73 @@
-﻿牦浯张晟瑵牵彥 浩潰瑲愠湮瑯瑡潩獮ਊ牦浯琠灹湩⁧浩潰瑲䄠祳据敇敮慲潴ੲ昊潲⁭煳慬捬敨祭椠灭牯⁴敳敬瑣昊潲⁭煳慬捬敨祭攮瑸愮祳据潩椠灭牯⁴獁湹卣獥楳湯‬獡湹彣敳獳潩浮歡牥‬牣慥整慟祳据敟杮湩੥牦浯猠汱污档浥⹹牯⁭浩潰瑲䐠捥慬慲楴敶慂敳ਊ牦浯愠灰挮牯⹥潣普杩椠灭牯⁴敳瑴湩獧昊潲⁭灡⹰潣敲献捥牵瑩⁹浩潰瑲栠獡彨慰獳潷摲ਊ湥楧敮歟慷杲⁳‽≻捥潨㨢猠瑥楴杮⹳䕄啂絇椊⁦敳瑴湩獧䐮呁䉁十彅剕⹌瑳牡獴楷桴∨潰瑳牧獥汱⤢਺††湥楧敮歟慷杲⹳灵慤整瀨潯彬楳敺㈽ⰰ洠硡潟敶晲潬㵷〱‬潰汯灟敲灟湩㵧牔敵‬潰汯牟捥捹敬㌽〶⤰ਊ湥楧敮㴠挠敲瑡彥獡湹彣湥楧敮猨瑥楴杮⹳䅄䅔䅂䕓啟䱒‬⨪湥楧敮歟慷杲⥳ਊ獡湹彣敳獳潩彮慦瑣牯⁹‽獡湹彣敳獳潩浮歡牥ਨ††湥楧敮ਬ††汣獡彳䄽祳据敓獳潩Ɱ †攠灸物彥湯损浯業㵴慆獬ⱥ⤊ਊ挊慬獳䈠獡⡥敄汣牡瑡癩䉥獡⥥਺††慰獳ਊ愊祳据搠晥朠瑥獟獥楳湯⤨ⴠ‾獁湹䝣湥牥瑡牯䅛祳据敓獳潩Ɱ丠湯嵥਺††獡湹⁣楷桴愠祳据獟獥楳湯晟捡潴祲⤨愠⁳敳獳潩㩮 †††琠祲਺††††††楹汥⁤敳獳潩੮††††††睡楡⁴敳獳潩⹮潣浭瑩⤨ †††攠捸灥⁴硅散瑰潩㩮 †††††愠慷瑩猠獥楳湯爮汯扬捡⡫਩††††††慲獩੥††††楦慮汬㩹 †††††愠慷瑩猠獥楳湯挮潬敳⤨ਊ愊祳据搠晥朠瑥摟⡢ 㸭䄠祳据敇敮慲潴孲獁湹卣獥楳湯‬潎敮㩝 †愠祳据眠瑩⁨獡湹彣敳獳潩彮慦瑣牯⡹ 獡猠獥楳湯਺††††楹汥⁤敳獳潩੮ਊ獡湹⁣敤⁦湩瑩摟⡢ 㸭丠湯㩥 †愠祳据眠瑩⁨湥楧敮戮来湩⤨愠⁳潣湮਺††††睡楡⁴潣湮爮湵獟湹⡣慂敳洮瑥摡瑡⹡牣慥整慟汬਩ਊ獡湹⁣敤⁦敳摥摟晥畡瑬畟敳⡲ 㸭丠湯㩥 †映潲⁭灡⹰潭敤獬甮敳⁲浩潰瑲唠敳Ⱳ唠敳割汯੥ †愠祳据眠瑩⁨獡湹彣敳獳潩彮慦瑣牯⡹ 獡猠獥楳湯਺††††敲畳瑬㴠愠慷瑩猠獥楳湯攮數畣整猨汥捥⡴獕牥⸩楬業⡴⤱਩††††晩爠獥汵⹴捳污牡潟敮潟彲潮敮⤨椠⁳潮⁴潎敮਺††††††敲畴湲ਊ††††敳獳潩⹮摡⡤ †††††唠敳⡲ †††††††攠慭汩∽敭牥⹡祩牥獀晡来慵摲愮≩ਬ††††††††獵牥慮敭∽敭牥⹡祩牥Ⱒ †††††††栠獡敨彤慰獳潷摲栽獡彨慰獳潷摲∨慰獳潷摲㈱∳Ⱙ †††††††映汵彬慮敭∽敍牥⁡祉牥Ⱒ †††††††爠汯㵥獕牥潒敬匮䅔䙆ਬ††††††††敤慰瑲敭瑮∽灏牥瑡潩獮Ⱒ †††††⤠ †††⤠ †††愠慷瑩猠獥楳湯挮浯業⡴਩ਊ獡湹⁣敤⁦汣獯彥扤⤨ⴠ‾潎敮਺††睡楡⁴湥楧敮搮獩潰敳⤨਍
+﻿from __future__ import annotations
+
+from typing import AsyncGenerator
+
+from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
+from sqlalchemy.orm import DeclarativeBase
+
+from app.core.config import settings
+from app.core.security import hash_password
+
+engine_kwargs = {"echo": settings.DEBUG}
+if settings.DATABASE_URL.startswith("postgresql"):
+    engine_kwargs.update(pool_size=20, max_overflow=10, pool_pre_ping=True, pool_recycle=3600)
+
+engine = create_async_engine(settings.DATABASE_URL, **engine_kwargs)
+
+async_session_factory = async_sessionmaker(
+    engine,
+    class_=AsyncSession,
+    expire_on_commit=False,
+)
+
+
+class Base(DeclarativeBase):
+    pass
+
+
+async def get_session() -> AsyncGenerator[AsyncSession, None]:
+    async with async_session_factory() as session:
+        try:
+            yield session
+            await session.commit()
+        except Exception:
+            await session.rollback()
+            raise
+        finally:
+            await session.close()
+
+
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
+    async with async_session_factory() as session:
+        yield session
+
+
+async def init_db() -> None:
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
+
+
+async def seed_default_user() -> None:
+    from app.models.user import User, UserRole
+
+    async with async_session_factory() as session:
+        result = await session.execute(select(User).limit(1))
+        if result.scalar_one_or_none() is not None:
+            return
+
+        session.add(
+            User(
+                email="meera.iyer@safeguard.ai",
+                username="meera.iyer",
+                hashed_password=hash_password("password123"),
+                full_name="Meera Iyer",
+                role=UserRole.STAFF,
+                department="Operations",
+            )
+        )
+        await session.commit()
+
+
+async def close_db() -> None:
+    await engine.dispose()
