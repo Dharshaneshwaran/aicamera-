@@ -79,10 +79,10 @@ async def health_check(
         db_status = "unhealthy"
 
     try:
-        from app.ai.detector import YOLODetector
+        from app.ai.locate_detector import LocateAnythingDetector
 
-        detector = YOLODetector()
-        if detector.model is None:
+        detector = LocateAnythingDetector()
+        if not detector._ready:
             ai_status = "unavailable"
     except Exception:
         ai_status = "unavailable"

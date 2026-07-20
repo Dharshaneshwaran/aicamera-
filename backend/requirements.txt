@@ -20,11 +20,10 @@ python-multipart==0.0.19
 # AI / ML
 opencv-python==4.11.0.86
 opencv-contrib-python==4.11.0.86
-ultralytics==8.3.57
 torch==2.5.1
 torchvision==0.20.1
 numpy==1.26.4
-mediapipe==0.10.18
+httpx==0.28.1
 
 # WebSocket
 websockets==14.1

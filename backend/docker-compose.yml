@@ -57,6 +57,27 @@ services:
     networks:
       - safeguard-network
 
+  sglang:
+    image: lmsysorg/sglang:latest
+    container_name: safeguard-sglang
+    ports:
+      - "30000:30000"
+    volumes:
+      - D:\projects\ai Camera\locate-video-project\model:/root/.cache/huggingface
+    ipc: host
+    shm_size: 32g
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: python3 -m sglang.launch_server --model-path "nvidia/LocateAnything-3B" --host 0.0.0.0 --port 30000
+    restart: unless-stopped
+    networks:
+      - safeguard-network
+
 volumes:
   postgres_data:
 

@@ -22,22 +22,11 @@ class DetectionLog(Base):
     )
     student = relationship("Student", back_populates="detection_logs", lazy="selectin")
 
-    # YOLO detection data
+    # Detection data (LocateAnything)
     person_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     detection_boxes: Mapped[str | None] = mapped_column(Text, nullable=True)
     detection_confidences: Mapped[str | None] = mapped_column(Text, nullable=True)
-
-    # MediaPipe pose landmarks
-    pose_landmarks: Mapped[str | None] = mapped_column(Text, nullable=True)
-    pose_world_landmarks: Mapped[str | None] = mapped_column(Text, nullable=True)
-
-    # Feature extraction results
-    walking_speed: Mapped[float | None] = mapped_column(Float, nullable=True)
-    body_sway: Mapped[float | None] = mapped_column(Float, nullable=True)
-    arm_swing: Mapped[float | None] = mapped_column(Float, nullable=True)
-    step_length: Mapped[float | None] = mapped_column(Float, nullable=True)
-    balance_score: Mapped[float | None] = mapped_column(Float, nullable=True)
-    movement_stability: Mapped[float | None] = mapped_column(Float, nullable=True)
+    avg_confidence: Mapped[float | None] = mapped_column(Float, nullable=True)
 
     # Risk assessment
     risk_score: Mapped[float | None] = mapped_column(Float, nullable=True)

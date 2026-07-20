@@ -1,0 +1,13 @@
+services:
+  locateanything:
+    build: .
+    ports: ["8001:8001"]
+    env_file: .env
+    restart: unless-stopped
+    gpus: all
+    volumes:
+      - ./model:/service/model
+      - ./outputs:/service/outputs
+      - ./uploads:/service/uploads
+      - ./logs:/service/logs
+      - ./offload:/service/offload

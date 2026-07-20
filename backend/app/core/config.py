@@ -1,9 +1,8 @@
 from __future__ import annotations
 
 import json
-import os
 from pathlib import Path
-from typing import List, Optional
+from typing import List
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -63,10 +62,10 @@ class Settings(BaseSettings):
     RATE_LIMIT_REQUESTS: int = 100
     RATE_LIMIT_WINDOW_SECONDS: int = 60
 
-    # AI Model Settings
-    YOLO_MODEL_PATH: str = "yolov8n.pt"
-    YOLO_CONFIDENCE_THRESHOLD: float = 0.5
-    MEDIAPIPE_MODEL_COMPLEXITY: int = 1
+    # AI Model Settings — LocateAnything via SGLang
+    SGLANG_API_URL: str = "http://localhost:30000"
+    SGLANG_MODEL_PATH: str = "nvidia/LocateAnything-3B"
+    SGLANG_DETECTION_PROMPT: str = "Detect and locate all people in this image. Return bounding boxes."
     AI_PROCESSING_INTERVAL: float = 2.0
     RISK_SCORE_HIGH_THRESHOLD: int = 75
     RISK_SCORE_MEDIUM_THRESHOLD: int = 40
@@ -107,13 +106,6 @@ class Settings(BaseSettings):
         path = Path(self.LOG_FILE)
         path.parent.mkdir(parents=True, exist_ok=True)
         return path
-
-    @property
-    def yolo_model_full_path(self) -> str:
-        if os.path.isabs(self.YOLO_MODEL_PATH):
-            return self.YOLO_MODEL_PATH
-        return str(Path(self.YOLO_MODEL_PATH).resolve())
-
 
 settings = Settings()
 

@@ -13,14 +13,7 @@ class DetectionLogResponse(BaseModel):
     person_count: int
     detection_boxes: Optional[str] = None
     detection_confidences: Optional[str] = None
-    pose_landmarks: Optional[str] = None
-    pose_world_landmarks: Optional[str] = None
-    walking_speed: Optional[float] = None
-    body_sway: Optional[float] = None
-    arm_swing: Optional[float] = None
-    step_length: Optional[float] = None
-    balance_score: Optional[float] = None
-    movement_stability: Optional[float] = None
+    avg_confidence: Optional[float] = None
     risk_score: Optional[float] = None
     risk_level: Optional[str] = None
     risk_factors: Optional[str] = None

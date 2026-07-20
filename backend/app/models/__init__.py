@@ -4,6 +4,7 @@ from app.models.camera import Camera, CameraType, CameraStatus
 from app.models.alert import Alert, AlertSeverity, AlertStatus, AlertType
 from app.models.detection import DetectionLog
 from app.models.report import AIReport
+from app.models.behavior import BehaviorEvent, BehaviorRiskLevel, BehaviorType
 
 __all__ = [
     "User",
@@ -18,4 +19,7 @@ __all__ = [
     "AlertType",
     "DetectionLog",
     "AIReport",
+    "BehaviorEvent",
+    "BehaviorRiskLevel",
+    "BehaviorType",
 ]
