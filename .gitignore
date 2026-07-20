@@ -1,0 +1,54 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+venv/
+.venv/
+env/
+ENV/
+
+# Local databases, logs, and runtime data
+*.db
+*.sqlite
+*.sqlite3
+logs/
+uploads/
+temp/
+*.log
+
+# AI model and inference artifacts
+model/
+models/
+offload/
+outputs/
+*.pt
+*.pth
+*.onnx
+*.safetensors
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.codex/
+.agents/
