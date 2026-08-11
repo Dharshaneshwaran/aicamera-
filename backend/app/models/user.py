@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 
 import enum
 from datetime import datetime
@@ -13,6 +13,9 @@ class UserRole(str, enum.Enum):
     ADMIN = "admin"
     TEACHER = "teacher"
     STAFF = "staff"
+    SECURITY = "security"
+    COUNSELOR = "counselor"
+    PRINCIPAL = "principal"
 
 
 class User(Base):
@@ -41,3 +44,4 @@ class User(Base):
 
     def __repr__(self) -> str:
         return f"<User {self.email} ({self.role})>"
+

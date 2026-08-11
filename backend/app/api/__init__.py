@@ -10,6 +10,7 @@ from app.api.settings import router as settings_router
 from app.api.behaviors import router as behaviors_router
 from app.api.eye_analysis_v3 import router as eye_analysis_router
 from app.api.behavior_live import router as behavior_live_router
+from app.api.observations import router as observations_router
 
 api_router = APIRouter(prefix="/api/v1")
 
@@ -23,8 +24,10 @@ api_router.include_router(settings_router)
 api_router.include_router(behaviors_router)
 api_router.include_router(eye_analysis_router)
 api_router.include_router(behavior_live_router)
+api_router.include_router(observations_router)
 
 __all__ = ["api_router"]
+
 
 
 

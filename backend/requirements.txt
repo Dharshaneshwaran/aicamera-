@@ -23,6 +23,8 @@ opencv-contrib-python==4.11.0.86
 torch==2.5.1
 torchvision==0.20.1
 numpy==1.26.4
+mediapipe==0.10.18
+ultralytics==8.3.57
 httpx==0.28.1
 
 # WebSocket
