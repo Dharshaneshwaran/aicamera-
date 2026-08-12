@@ -1,0 +1,194 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0969da;
+  --primary-foreground: #f8fafc;
+  --secondary: #f6f8fa;
+  --secondary-foreground: #0f172a;
+  --muted: #f6f8fa;
+  --muted-foreground: #57606a;
+  --accent: #ddf4ff;
+  --accent-foreground: #0f172a;
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --border: #d0d7de;
+  --input: #d0d7de;
+  --ring: #0969da;
+  --sidebar: #f6f8fa;
+}
+
+.dark {
+  --background: #0a0d11;
+  --foreground: #f8fafc;
+  --card: #10161d;
+  --card-foreground: #f8fafc;
+  --popover: #10161d;
+  --popover-foreground: #f8fafc;
+  --primary: #60a5fa;
+  --primary-foreground: #f8fafc;
+  --secondary: #171d24;
+  --secondary-foreground: #f8fafc;
+  --muted: #171d24;
+  --muted-foreground: #94a3b8;
+  --accent: #1b232d;
+  --accent-foreground: #f8fafc;
+  --destructive: #ef4444;
+  --destructive-foreground: #f8fafc;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --border: #202934;
+  --input: #202934;
+  --ring: #60a5fa;
+  --sidebar: #0a0b0f;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+.glass {
+  background: color-mix(in srgb, var(--card) 70%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--primary) 50%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 6px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+:root:not(.dark) .bg-white\/4,
+:root:not(.dark) .bg-white\/5,
+:root:not(.dark) .bg-white\/6,
+:root:not(.dark) .bg-white\/8 { background-color: var(--muted); }
+:root:not(.dark) .bg-black\/20,
+:root:not(.dark) .bg-black\/35 { background-color: #eef1f4; }
+:root:not(.dark) .border-white\/6,
+:root:not(.dark) .border-white\/8,
+:root:not(.dark) .border-white\/10,
+:root:not(.dark) .border-white\/12 { border-color: var(--border); }
+:root:not(.dark) .text-white { color: var(--foreground); }
+:root:not(.dark) .text-slate-200,
+:root:not(.dark) .text-slate-300 { color: var(--muted-foreground); }
+/* Compact enterprise density: shared defaults for data-heavy school operations. */
+table {
+  font-size: 13px;
+}
+table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: var(--card);
+  font-size: 11px;
+  line-height: 16px;
+}
+table tbody td {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  line-height: 20px;
+}
+button, input, select, textarea {
+  font-size: 13px;
+}
+
+
+/* Typography scale used across dense operational screens. */
+.text-sm {
+  font-size: 13px;
+  line-height: 20px;
+}
+.text-xs {
+  font-size: 12px;
+  line-height: 16px;
+}
