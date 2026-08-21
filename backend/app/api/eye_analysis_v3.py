@@ -5,6 +5,8 @@ from collections import deque
 from math import hypot
 from threading import Lock
 from time import monotonic
+from app.utils.gaze_metrics import gaze_direction_from_eye, gaze_stability_from_movements
+from app.utils.risk_analyzer import analyze as analyze_risk
 
 import cv2
 import mediapipe as mp
@@ -116,18 +118,33 @@ class EyeTracker:
             self.movements.append(_distance(iris_mid, self.previous_iris) / max(face_width, 1))
         self.previous_iris = iris_mid
         movement = float(np.mean(self.movements)) if self.movements else 0.0
-        stability = round(max(0, min(100, 100 - movement * 900)), 1)
-        left_corner, right_corner = points[33], points[133]
-        eye_span = max(abs(right_corner[0] - left_corner[0]), 1)
-        gaze_ratio = (iris_centers[0][0] - min(left_corner[0], right_corner[0])) / eye_span
-        gaze = "Left" if gaze_ratio < .38 else "Right" if gaze_ratio > .62 else "Center"
+        # use helper to compute stability
+        stability = gaze_stability_from_movements(list(self.movements))
+        # determine gaze direction using iris center and eye boxes (prefer vertical if present)
+        # pick left eye for coarse gaze
+        gaze = 'Center'
+        try:
+            left_eye = eyes[0]
+            if left_eye.get('pupil'):
+                gaze = gaze_direction_from_eye((left_eye['pupil']['x'], left_eye['pupil']['y']), left_eye['box'])
+        except Exception:
+            gaze = 'Center'
         symmetry = round(min(diameters) / max(max(diameters), 1e-6) * 100, 1)
         status = "Eyes Closed" if closed else "Possible Fatigue" if closure_duration > 1.5 or (now - self.started > 20 and blink_rate > 30) else "Looking Away" if gaze != "Center" else "Normal"
         metrics = {"blink_rate": blink_rate, "blink_count": len(self.blinks), "eye_closure_duration": closure_duration,
-                   "eyes_closed": closed, "eye_aspect_ratio": round(average_ear, 3), "gaze_direction": gaze,
-                   "movement_stability": stability, "pupil_symmetry": symmetry,
-                   "pupil_diameter_px": round(sum(diameters) / len(diameters), 1), "session_seconds": round(now - self.started, 1),
-                   "status": status}
+               "eyes_closed": closed, "eye_aspect_ratio": round(average_ear, 3), "gaze_direction": gaze,
+               "movement_stability": stability, "pupil_symmetry": symmetry,
+               "pupil_diameter_px": round(sum(diameters) / len(diameters), 1), "session_seconds": round(now - self.started, 1),
+               "status": status}
+        try:
+            risk = analyze_risk(metrics)
+            metrics['risk_score'] = risk['score']
+            metrics['risk_level'] = risk['level']
+            metrics['risk_breakdown'] = risk['breakdown']
+            metrics['risk_disclaimer'] = risk['disclaimer']
+        except Exception:
+            # on any error computing risk, ensure we don't crash the analysis
+            pass
         return {**base, "detected": True, "face": face, "eyes": eyes, "confidence": .95, "orientation": angle, "metrics": metrics}
 
 
